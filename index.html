@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kustom Creations | Award Winning Tattoo Studio Manchester</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        :root {
+            --dark-bg: #0a0a0a;
+            --dark-card: #151515;
+            --neon-cyan: #00f2ff;
+            --neon-pink: #ff007a;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .nav-link {
+            font-family: 'Syncopate', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Neon Glow Utility */
+        .neon-text-cyan { text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan); color: var(--neon-cyan); }
+        .neon-text-pink { text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink); color: var(--neon-pink); }
+        
+        .btn-neon-cyan {
+            background: transparent;
+            border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
+            transition: 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 12px 30px;
+        }
+        .btn-neon-cyan:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 30px var(--neon-cyan);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #222;
+            padding: 1.5rem 0;
+            transition: 0.4s;
+        }
+        .navbar.scrolled {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--neon-cyan);
+        }
+        .nav-link {
+            color: var(--text-main) !important;
+            font-size: 0.8rem;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--neon-cyan) !important;
+        }
+
+        /* Sections */
+        .page-section {
+            display: none;
+            padding: 100px 0;
+            min-height: 100vh;
+        }
+        .page-section.active {
+            display: block;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        /* Hero */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+            text-align: center;
+        }
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        /* Cards & Components */
+        .custom-card {
+            background: var(--dark-card);
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 30px;
+            transition: 0.4s;
+            height: 100%;
+        }
+        .custom-card:hover {
+            border-color: var(--neon-pink);
+            transform: translateY(-10px);
+        }
+
+        /* Gallery */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+            aspect-ratio: 1/1;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: brightness(0.6);
+        }
+        .gallery-overlay {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            transition: 0.4s;
+        }
+        .gallery-item:hover .gallery-overlay {
+            bottom: 0;
+        }
+
+        /* Lightbox */
+        #lightbox {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        #lightbox img {
+            max-width: 90%;
+            max-height: 80%;
+            border: 2px solid var(--neon-cyan);
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            padding: 50px 0;
+            border-top: 1px solid #222;
+        }
+        .social-icon {
+            font-size: 1.5rem;
+            margin: 0 15px;
+            color: var(--text-muted);
+            transition: 0.3s;
+        }
+        .social-icon:hover {
+            color: var(--neon-pink);
+            transform: scale(1.2);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Filter Buttons */
+        .filter-btn {
+            background: transparent;
+            border: 1px solid #444;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 20px;
+            margin: 5px;
+            transition: 0.3s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--neon-pink);
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 15px var(--neon-pink);
+        }
+
+        /* Form */
+        .form-control {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 12px;
+        }
+        .form-control:focus {
+            background: #222;
+            border-color: var(--neon-cyan);
+            color: #fff;
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#" onclick="showPage('home')">
+                <span class="neon-text-cyan">KUSTOM</span> CREATIONS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#" onclick="showPage('home')">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('about')">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('gallery')">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('artists')">Artists</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('reviews')">Reviews</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('contact')">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page: HOME -->
+    <section id="home" class="page-section active p-0">
+        <div id="hero">
+            <div class="container">
+                <h1 class="hero-title animate__animated animate__fadeInDown">KUSTOM CREATIONS <span class="neon-text-cyan">TATTOO STUDIO</span></h1>
+                <p class="lead mb-5 animate__animated animate__fadeInUp animate__delay-1s">Multi Award Winning Tattoo Studio in Manchester</p>
+                <a href="#" onclick="showPage('contact')" class="btn btn-neon-cyan animate__animated animate__zoomIn animate__delay-2s">Book Appointment</a>
+            </div>
+        </div>
+
+        <div class="container py-5">
+            <div class="row align-items-center py-5">
+                <div class="col-md-6">
+                    <h2 class="mb-4">Crafting Art <span class="neon-text-pink">On Skin</span></h2>
+                    <p class="text-muted">Kustom Creations is more than a tattoo shop; it's a sanctuary for artistic expression. Located in the heart of Manchester, we transform your visions into permanent masterpieces.</p>
+                    <button onclick="showPage('about')" class="btn btn-outline-light mt-3">Learn Our Story</button>
+                </div>
+                <div class="col-md-6">
+                    <!-- Bootstrap Carousel -->
+                    <div id="homeCarousel" class="carousel slide border-neon shadow" data-bs-ride="carousel">
+                        <div class="carousel-inner rounded-3">
+                            <div class="carousel-item active">
+                                <img src="https://images.unsplash.com/photo-1550537687-c91072c4792d?auto=format&fit=crop&q=80&w=800" class="d-block w-100" alt="Work 1">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://images.unsplash.com/photo-1560707303-4e980ce876ad?auto=format&fit=crop&q=80&w=800" class="d-block w-100" alt="Work 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://images.unsplash.com/photo-1590210350293-688dd33a699a?auto=format&fit=crop&q=80&w=800" class="d-block w-100" alt="Work 3">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 text-center py-5">
+                <div class="col-md-3">
+                    <div class="custom-card">
+                        <i class="fas fa-trophy fa-3x neon-text-cyan mb-3"></i>
+                        <h5>20+ Years</h5>
+                        <p class="small text-muted">Two decades of industry leadership.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="custom-card">
+                        <i class="fas fa-medal fa-3x neon-text-pink mb-3"></i>
+                        <h5>Multi Award</h5>
+                        <p class="small text-muted">Recognized for excellence globally.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="custom-card">
+                        <i class="fas fa-user-check fa-3x neon-text-cyan mb-3"></i>
+                        <h5>Professional</h5>
+                        <p class="small text-muted">Licensed and highly skilled artists.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="custom-card">
+                        <i class="fas fa-palette fa-3x neon-text-pink mb-3"></i>
+                        <h5>All Styles</h5>
+                        <p class="small text-muted">From Portrait to Traditional.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page: ABOUT -->
+    <section id="about" class="page-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5">About <span class="neon-text-cyan">Us</span></h2>
+                <div class="mx-auto bg-cyan" style="height: 3px; width: 80px;"></div>
+            </div>
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1515461917720-1a6737b966a7?auto=format&fit=crop&q=80&w=800" class="img-fluid rounded-4 shadow-lg" alt="Studio">
+                </div>
+                <div class="col-lg-6">
+                    <h3>The Manchester <span class="neon-text-pink">Legend</span></h3>
+                    <p class="lead">Kustom Creations Tattoo Studio is a multi-award winning studio located in Manchester City Centre near Chinatown.</p>
+                    <p class="text-muted">Founder Tin has over 20 years of experience and personally selects a talented team covering all tattoo styles. We pride ourselves on maintaining a sterile, welcoming, and creatively charged environment.</p>
+                    <ul class="list-unstyled row g-3 mt-4">
+                        <li class="col-6"><i class="fas fa-check-circle neon-text-cyan me-2"></i> Custom Designs</li>
+                        <li class="col-6"><i class="fas fa-check-circle neon-text-cyan me-2"></i> Small Tattoos</li>
+                        <li class="col-6"><i class="fas fa-check-circle neon-text-cyan me-2"></i> Large Scale Work</li>
+                        <li class="col-6"><i class="fas fa-check-circle neon-text-cyan me-2"></i> Flash Tattoos</li>
+                        <li class="col-6"><i class="fas fa-check-circle neon-text-cyan me-2"></i> Cover Ups</li>
+                        <li class="col-6"><i class="fas fa-check-circle neon-text-cyan me-2"></i> Walk-ins Welcome</li>
+                        <li class="col-6"><i class="fas fa-check-circle neon-text-cyan me-2"></i> Female Artist Available</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page: GALLERY -->
+    <section id="gallery" class="page-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5">Our <span class="neon-text-pink">Portfolio</span></h2>
+                <div class="d-flex justify-content-center flex-wrap mt-4" id="gallery-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="black">Black & Grey</button>
+                    <button class="filter-btn" data-filter="color">Color</button>
+                    <button class="filter-btn" data-filter="portrait">Portrait</button>
+                    <button class="filter-btn" data-filter="sleeve">Sleeves</button>
+                </div>
+            </div>
+            <div class="row g-4" id="gallery-grid">
+                <!-- Gallery items will be populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Page: ARTISTS -->
+    <section id="artists" class="page-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5">The <span class="neon-text-cyan">Artists</span></h2>
+                <p class="text-muted">Meet the hands behind the ink.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="custom-card text-center">
+                        <img src="https://images.unsplash.com/photo-1542381048-57a4fd61f22f?auto=format&fit=crop&q=80&w=400" class="rounded-circle mb-4 mx-auto" style="width: 150px; height:150px; object-fit: cover; border: 3px solid var(--neon-cyan);" alt="Tin">
+                        <h4>Tin</h4>
+                        <p class="neon-text-cyan small">Studio Founder / Master Artist</p>
+                        <p class="text-muted small">20+ years of mastery in large scale custom designs and cover-ups.</p>
+                        <div class="mt-3">
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="custom-card text-center">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=400" class="rounded-circle mb-4 mx-auto" style="width: 150px; height:150px; object-fit: cover; border: 3px solid var(--neon-pink);" alt="Artist 2">
+                        <h4>Marco</h4>
+                        <p class="neon-text-pink small">Portrait Specialist</p>
+                        <p class="text-muted small">Specializing in hyper-realistic black and grey portraits and wildlife.</p>
+                        <div class="mt-3">
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="custom-card text-center">
+                        <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&q=80&w=400" class="rounded-circle mb-4 mx-auto" style="width: 150px; height:150px; object-fit: cover; border: 3px solid var(--neon-cyan);" alt="Artist 3">
+                        <h4>Sarah</h4>
+                        <p class="neon-text-cyan small">Fine Line & Color</p>
+                        <p class="text-muted small">Master of delicate fine-line work and vibrant illustrative color tattoos.</p>
+                        <div class="mt-3">
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page: REVIEWS -->
+    <section id="reviews" class="page-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5">Client <span class="neon-text-pink">Feedback</span></h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="custom-card">
+                        <div class="text-warning mb-2">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="fst-italic">"Amazing service and friendly staff, happy vibes all round. Tin is an absolute legend!"</p>
+                        <h6 class="mt-3">— James R.</h6>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="custom-card">
+                        <div class="text-warning mb-2">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="fst-italic">"Tin and the rest of the team are lovely, warm chatty people. Made me feel so at ease for my first sleeve."</p>
+                        <h6 class="mt-3">— Sarah M.</h6>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="custom-card">
+                        <div class="text-warning mb-2">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="fst-italic">"Cleanest studio I've ever been to. The custom work they do is world-class. Highly recommend."</p>
+                        <h6 class="mt-3">— David K.</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page: CONTACT -->
+    <section id="contact" class="page-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5">Get <span class="neon-text-cyan">Inked</span></h2>
+                <p class="text-muted">Start your transformation today.</p>
+            </div>
+            <div class="row g-5">
+                <div class="col-lg-5">
+                    <div class="custom-card h-100">
+                        <h3>Contact Info</h3>
+                        <div class="mt-4">
+                            <div class="d-flex mb-3">
+                                <i class="fas fa-map-marker-alt neon-text-pink me-3 mt-1"></i>
+                                <div>
+                                    <p class="mb-0">2nd Floor, 82 Portland St,</p>
+                                    <p>Manchester M1 4QX, UK</p>
+                                </div>
+                            </div>
+                            <div class="d-flex mb-3">
+                                <i class="fas fa-phone neon-text-cyan me-3 mt-1"></i>
+                                <p>+44 161 641 8569</p>
+                            </div>
+                            <div class="d-flex mb-3">
+                                <i class="fas fa-clock neon-text-pink me-3 mt-1"></i>
+                                <div>
+                                    <p class="mb-0">Mon - Sat: 1:00 PM - 8:00 PM</p>
+                                    <p>Sunday: Closed</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 ratio ratio-16x9 border border-secondary rounded overflow-hidden">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2374.453965563229!2d-2.2415135!3d53.4764491!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487bb1ea10279621%3A0x633d7b819f70d10d!2s82%20Portland%20St%2C%20Manchester%20M1%204QX%2C%20UK!5e0!3m2!1sen!2sus!4v1700000000000" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="custom-card">
+                        <h3>Send a Message</h3>
+                        <form id="contactForm" class="mt-4">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Name</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Subject</label>
+                                    <select class="form-control">
+                                        <option>Booking Inquiry</option>
+                                        <option>Price Quote</option>
+                                        <option>General Question</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Message</label>
+                                    <textarea class="form-control" rows="5" required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-neon-cyan w-100 mt-2">Send Inquiry</button>
+                                </div>
+                            </div>
+                        </form>
+                        <div id="formSuccess" class="mt-3 text-center neon-text-cyan d-none">
+                            Message sent successfully! We will contact you shortly.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" onclick="this.style.display='none'">
+        <img src="" alt="Zoom" id="lightbox-img">
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <h3 class="neon-text-cyan mb-4">KUSTOM CREATIONS</h3>
+            <div class="mb-4">
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p class="text-muted small">&copy; 2024 Kustom Creations Tattoo Studio Manchester. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="backToTop" class="btn btn-neon-cyan" style="position:fixed; bottom:30px; right:30px; display:none; z-index:100; border-radius:50%; width:50px; height:50px; padding:0;">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Data for Gallery
+        const galleryData = [
+            { id: 1, cat: 'black', url: 'https://images.unsplash.com/photo-1590210350293-688dd33a699a?auto=format&fit=crop&q=80&w=600', title: 'Detailed Skull' },
+            { id: 2, cat: 'color', url: 'https://images.unsplash.com/photo-1550537687-c91072c4792d?auto=format&fit=crop&q=80&w=600', title: 'Japanese Dragon' },
+            { id: 3, cat: 'portrait', url: 'https://images.unsplash.com/photo-1560707303-4e980ce876ad?auto=format&fit=crop&q=80&w=600', title: 'Classic Portrait' },
+            { id: 4, cat: 'sleeve', url: 'https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&q=80&w=600', title: 'Full Sleeve Bio' },
+            { id: 5, cat: 'black', url: 'https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&q=80&w=600', title: 'Rose Design' },
+            { id: 6, cat: 'color', url: 'https://images.unsplash.com/photo-1597852074816-d933c4d2b988?auto=format&fit=crop&q=80&w=600', title: 'Neon Watercolor' }
+        ];
+
+        // Page Routing Logic
+        function showPage(pageId) {
+            // Hide all sections
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            // Show target section
+            const target = document.getElementById(pageId);
+            target.classList.add('active');
+            
+            // Update Nav active state
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('onclick').includes(pageId)) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+
+            // Close mobile nav if open
+            const navbarCollapse = document.getElementById('navbarNav');
+            if (navbarCollapse.classList.contains('show')) {
+                new bootstrap.Collapse(navbarCollapse).hide();
+            }
+        }
+
+        // Initialize Gallery
+        function renderGallery(filter = 'all') {
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = '';
+            
+            const filtered = filter === 'all' ? galleryData : galleryData.filter(item => item.cat === filter);
+            
+            filtered.forEach(item => {
+                const col = document.createElement('div');
+                col.className = 'col-lg-4 col-md-6 animate__animated animate__fadeInUp';
+                col.innerHTML = `
+                    <div class="gallery-item" onclick="openLightbox('${item.url}')">
+                        <img src="${item.url}" alt="${item.title}">
+                        <div class="gallery-overlay">
+                            <h5 class="mb-0">${item.title}</h5>
+                            <small class="text-uppercase">${item.cat}</small>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(col);
+            });
+        }
+
+        // Lightbox
+        function openLightbox(url) {
+            const lb = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = url;
+            lb.style.display = 'flex';
+        }
+
+        // Scroll Effects
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.navbar');
+            const btn = document.getElementById('backToTop');
+            
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 500) {
+                btn.style.display = 'block';
+            } else {
+                btn.style.display = 'none';
+            }
+        });
+
+        document.getElementById('backToTop').onclick = () => {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        };
+
+        // Filter Event Listeners
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                renderGallery(this.dataset.filter);
+            });
+        });
+
+        // Contact Form
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('contactForm').classList.add('d-none');
+            document.getElementById('formSuccess').classList.remove('d-none');
+        });
+
+        // Initial Load
+        window.onload = () => {
+            renderGallery();
+        };
+    </script>
+</body>
+</html>
